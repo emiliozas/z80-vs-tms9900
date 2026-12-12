@@ -1,0 +1,13 @@
+# LaTeX tarpiniai failai
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
+tekstas/main.pdf
+
+# macOS
+.DS_Store

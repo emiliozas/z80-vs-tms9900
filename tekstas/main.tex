@@ -1,0 +1,53 @@
+% Z80 ir TMS9900 architektūrų palyginimas
+% Surinkimas: XeLaTeX (žr. ../README.md)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{lithuanian}
+\setotherlanguage{english}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\lstset{basicstyle=\ttfamily\small, columns=fullflexible, breaklines=true}
+
+\title{Zilog Z80 ir Texas Instruments TMS9900\\
+  \large Dviejų 1976~m. kompiuterių architektūrų palyginimas}
+\author{Emilis}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+\input{skyriai/00-ivadas}
+\input{skyriai/02-elementine-baze}
+\input{skyriai/03-architekturos-tipas}
+\input{skyriai/04-adresu-skaicius}
+\input{skyriai/05-registrai}
+\input{skyriai/06-pozymiai}
+\input{skyriai/07-masininis-zodis}
+\input{skyriai/08-atmintis}
+\input{skyriai/09-virtualioji-atmintis}
+\input{skyriai/10-komandu-sistema}
+\input{skyriai/11-adresavimo-budai}
+\input{skyriai/12-io}
+\input{skyriai/13-pertraukimai}
+\input{skyriai/14-duomenu-tipai}
+\input{skyriai/15-greitaveika}
+\input{skyriai/16-spartinancioji-atmintis}
+\input{skyriai/17-taikymas}
+\input{skyriai/18-programine-iranga}
+\input{skyriai/19-emuliatoriai}
+\input{skyriai/99-isvados}
+
+\input{literatura}
+
+\end{document}

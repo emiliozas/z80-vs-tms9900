@@ -5,5 +5,71 @@
 % Užduoties klausimai:
 % Kokie registrai? Bendrosios ar specialios paskirties? Kiek jų, kokio pločio, kokia paskirtis?
 
-% TODO: parašyti tekstą.
+\subsection{Z80}
+
+Z80 turi palyginti daug vidinių registrų, tačiau beveik visi jie yra
+specializuoti \citep{wiki_z80,zilog2005z80}:
+
+\begin{itemize}
+  \item \textbf{A} -- 8 bitų akumuliatorius, aritmetinių ir loginių komandų operandas ir rezultatas;
+  \item \textbf{F} -- 8 bitų požymių registras (žr.~\ref{sec:06-pozymiai} skyrių);
+  \item \textbf{B, C, D, E, H, L} -- 8 bitų registrai, jungiami į 16 bitų poras BC, DE ir HL. HL naudojamas kaip pagrindinė atminties rodyklė ir 16 bitų akumuliatorius, B kaip ciklo skaitiklis (\texttt{DJNZ}), BC, DE ir HL kaip skaitiklis, tikslo ir šaltinio adresai blokinėse komandose;
+  \item \textbf{A$'$, F$'$, B$'$, C$'$, D$'$, E$'$, H$'$, L$'$} --
+        alternatyvus registrų rinkinys, sukeičiamas komandomis
+        \texttt{EX AF,AF$'$} ir \texttt{EXX}. Jis naudojamas greitam
+        pertraukimų apdorojimui;
+  \item \textbf{IX, IY} -- 16 bitų indeksiniai registrai adresavimui
+        \texttt{(IX+d)}, \texttt{(IY+d)};
+  \item \textbf{SP} -- 16 bitų steko rodyklė;
+  \item \textbf{PC} -- 16 bitų komandų skaitiklis;
+  \item \textbf{I} -- 8 bitų pertraukimų vektorių lentelės bazė (2 režimas);
+  \item \textbf{R} -- 7 bitų dinaminės atminties regeneravimo skaitiklis
+        (aštuntasis bitas nekinta).
+\end{itemize}
+
+Iš viso programuotojui prieinami 18 aštuonių bitų registrų (aštuoni
+pagrindiniai, aštuoni alternatyvūs, I ir R) ir keturi 16 bitų registrai
+(IX, IY, SP, PC).
+
+\subsection{TMS9900}
+
+Procesoriaus viduje yra tik trys 16 bitų registrai \citep{wiki_tms9900}:
+\begin{itemize}
+  \item \textbf{PC} -- komandų skaitiklis;
+  \item \textbf{WP} -- darbo srities rodyklė (angl.\ workspace pointer), rodanti į 16 žodžių sritį atmintyje;
+  \item \textbf{ST} -- būsenos registras su požymiais ir pertraukimų kauke.
+\end{itemize}
+
+Bendrosios paskirties registrai R0--R15 (16 žodžių po 16 bitų) yra atmintyje, adresu WP. Jie iš esmės yra bendrosios paskirties, tačiau kai kurie turi papildomą paskirtį \citep{wiki_tms9900,ti1976tms9900}:
+\begin{itemize}
+  \item \textbf{R0} -- poslinkių skaičius postūmio komandose, kai
+        komandoje nurodytas 0;
+  \item \textbf{R11} -- grįžimo adresas po \texttt{BL};
+  \item \textbf{R12} -- CRU (įvedimo ir išvedimo) bazinis adresas;
+  \item \textbf{R13, R14, R15} -- komanda \texttt{BLWP} ir pertraukimai
+        į juos įrašo seną WP, PC ir ST reikšmes.
+\end{itemize}
+
+\subsection{Palyginimas}
+
+\begin{table}[H]
+\centering
+\caption{Registrų palyginimas}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+ & \textbf{Z80} & \textbf{TMS9900} \\
+\midrule
+Vidiniai registrai & 18 po 8 bitų + 4 po 16 bitų & 3 po 16 bitų (PC, WP, ST) \\
+Bendrosios paskirties & nėra tikrų; daugiausia specializuoti & 16 po 16 bitų, atmintyje \\
+Steko rodyklė & SP & nėra \\
+Indeksiniai & IX, IY & bet kuris R1--R15 \\
+Registrų rinkinių keitimas & \texttt{EXX}, \texttt{EX AF,AF$'$} (du rinkiniai) & pakeičiant WP (bet koks kiekis) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Įdomu, kad abu procesoriai sprendžia tą pačią greito konteksto perjungimo
+problemą skirtingai: Z80 turi antrą registrų rinkinį pačiame luste, o
+TMS9900 tiesiog perkelia registrų rinkinį į kitą atminties vietą.
+
 

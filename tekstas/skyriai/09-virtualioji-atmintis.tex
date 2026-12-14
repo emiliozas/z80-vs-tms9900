@@ -5,5 +5,8 @@
 % Užduoties klausimai:
 % Ar palaikoma virtualioji atmintis? Puslapiavimas, segmentavimas ar abu?
 
-% TODO: parašyti tekstą.
+Nei Z80, nei TMS9900 virtualiosios atminties nepalaikė: nė vienas neturi atminties valdymo įrenginio (MMU), puslapiavimo ar segmentavimo mechanizmo ir neturi galimybės pertraukti komandos dėl trūkstamo puslapio ir ją pakartoti. Programos dirba tiesiogiai su fiziniais adresais \citep{wiki_z80,wiki_tms9900}.
+
+Abiem atvejais vėliau atsirado sprendimai už paties procesoriaus ribų arba naujesnėse šeimos versijose. Z80 sistemose buvo naudojamas išorinis bankų perjungimas, kai dalis adresų erdvės perjungiama į kitą atminties banką; taip vėlesni ZX Spectrum modeliai naudojo iki 128~KB RAM \citep{wiki_zx}. TMS99000 šeimai buvo skirtas TIM99610 atminties valdiklis, leidęs adresuoti iki 16~MiB, ir kodo bei duomenų segmentavimas \citep{wiki_tms9900}. Tai yra adresų išplėtimas, o ne virtualioji atmintis tikrąja prasme.
+
 

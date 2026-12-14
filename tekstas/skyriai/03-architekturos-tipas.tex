@@ -5,5 +5,16 @@
 % Užduoties klausimai:
 % Akumuliatorinė, registrinė, stekinė, atmintis-į-atmintį ar kita?
 
-% TODO: parašyti tekstą.
+\paragraph{Z80 – akumuliatorinė ir registrinė architektūra.} Z80 paveldėjo 8080 akumuliatorinę
+architektūrą: dauguma 8 bitų aritmetinių ir loginių komandų (\texttt{ADD}, \texttt{SUB}, \texttt{AND}, \texttt{OR}, \texttt{XOR}, \texttt{CP}) kaip vieną operandą ir rezultato vietą naudoja akumuliatorių A \citep{zilog2005z80}. Kartu procesorius turi nemažai vidinių registrų (BC, DE, HL, IX, IY ir alternatyvų rinkinį), todėl duomenys dažnai apdorojami registruose, o atmintis pasiekiama netiesiogiai per HL, IX ar IY. Taip pat yra aparatinis stekas (SP registras, \texttt{PUSH}, \texttt{POP}, \texttt{CALL}, \texttt{RET}), tačiau aritmetika nėra stekinė. Todėl Z80 tiksliausia vadinti hibridine akumuliatorine ir registrine architektūra.
 
+\paragraph{TMS9900 – atmintis-į-atmintį architektūra.} TMS9900 viduje turi tik tris registrus
+(PC, WP, ST), o 16 bendrosios paskirties „registrų“ yra atminties sritis, į kurią rodo darbo
+srities rodyklė WP \citep{wiki_tms9900}. Dauguma dviejų operandų komandų leidžia bet kurį
+adresavimo būdą abiem operandams, todėl, pavyzdžiui, \texttt{A @X,@Y} sudeda du atminties žodžius
+ir rezultatą įrašo atgal į atmintį \citep{wiki_tms9900}. Tai klasikinė atmintis-į-atmintį (angl.
+memory-to-memory) architektūra, paveldėta iš TI-990 mini kompiuterių. Aparatinio steko
+TMS9900 neturi.
+
+\paragraph{Palyginimas.} Z80 sprendimas greitesnis tais atvejais, kai duomenys telpa vidiniuose registruose. TMS9900 sprendimas leidžia labai greitai perjungti kontekstą, nes užtenka pakeisti tik WP reikšmę \citep{wiki_tms9900}, tačiau kiekviena prieiga prie „registro“ yra prieiga prie
+atminties, todėl ji lėtesnė nei prieiga prie vidinių registrų.

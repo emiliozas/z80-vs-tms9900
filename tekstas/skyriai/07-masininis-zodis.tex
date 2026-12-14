@@ -5,5 +5,10 @@
 % Užduoties klausimai:
 % Koks duomenų plotis (mašininis žodis)?
 
-% TODO: parašyti tekstą.
+\paragraph{Z80} yra 8 bitų procesorius: duomenų magistralė 8 bitų, adresų magistralė 16 bitų \citep{wiki_z80}. Jis turi ir 16 bitų operacijų (pvz., \texttt{ADD HL,DE}, \texttt{INC BC}), tačiau jos atliekamos per kelis žingsnius. Įdomu, kad Z80 aritmetinis loginis įrenginys yra tik 4 bitų pločio, todėl 8 bitų operacija atliekama per du žingsnius \citep{wiki_z80}.
+
+\paragraph{TMS9900} yra 16 bitų procesorius: visi vidiniai duomenų keliai ir aritmetinis loginis įrenginys yra 16 bitų pločio, duomenų magistralė taip pat 16 bitų \citep{wiki_tms9900}. Baitas yra mažesnis duomenų vienetas, tačiau prieiga prie atminties visada vyksta 16 bitų žodžiais.
+
+\paragraph{Palyginimas.} Mašininis žodis TMS9900 yra dvigubai platesnis. Tai turėtų būti TMS9900 pranašumas, tačiau, kaip parodyta \ref{sec:15-greitaveika} skyriuje, jį iš dalies panaikina lėtas komandų vykdymas ir registrai atmintyje.
+
 

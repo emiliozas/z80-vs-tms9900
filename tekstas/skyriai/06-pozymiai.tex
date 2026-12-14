@@ -5,5 +5,30 @@
 % Užduoties klausimai:
 % Ar naudojami požymių bitai? Kokie?
 
-% TODO: parašyti tekstą.
+Abu procesoriai naudoja požymių (angl.\ flags) bitus, kuriuos nustato aritmetinės ir loginės komandos ir kuriais remiasi sąlyginiai šuoliai.
+
+\paragraph{Z80.} Požymių registras F turi šešis dokumentuotus požymius \citep{wiki_z80,zilog2005z80}:
+\begin{itemize}
+  \item \textbf{C} (angl.\ carry) -- pernaša;
+  \item \textbf{Z} (zero) -- nulinis rezultatas;
+  \item \textbf{S} (sign) -- rezultato ženklas;
+  \item \textbf{P/V} (parity/overflow) -- lyginumas loginėse komandose arba perpildymas aritmetinėse komandose;
+  \item \textbf{H} (half-carry) -- pernaša iš 3 į 4 bitą;
+  \item \textbf{N} (add/subtract) -- ar paskutinė operacija buvo atimtis.
+\end{itemize}
+H ir N požymiai neturi sąlyginių šuolių; juos naudoja tik dešimtainės korekcijos komanda \texttt{DAA}. Be to, procesorius turi pertraukimų būsenos trigerius IFF1, IFF2 ir pertraukimų režimo bitus IM \citep{wiki_z80}.
+
+\paragraph{TMS9900.} Būsenos registro ST bitai ST0--ST6 yra \citep{ti1976tms9900}:
+\begin{itemize}
+  \item \textbf{ST0, L$>$} -- loginis „daugiau“ (palyginimas be ženklo);
+  \item \textbf{ST1, A$>$} -- aritmetinis „daugiau“ (palyginimas su ženklu);
+  \item \textbf{ST2, EQ} -- lygu;
+  \item \textbf{ST3, C} -- pernaša;
+  \item \textbf{ST4, OV} -- perpildymas;
+  \item \textbf{ST5, OP} -- nelyginis lyginumas (tik baitų operacijoms);
+  \item \textbf{ST6, X} -- vykdoma \texttt{XOP} komanda.
+\end{itemize}
+Bitai ST12--ST15 sudaro 4 bitų pertraukimų kaukę \citep{wiki_tms9900}.
+
+\paragraph{Palyginimas.} Abu procesoriai turi pernašos, perpildymo ir lyginumo požymius. Skiriasi palyginimo rezultatų saugojimas: Z80 turi tik bendrus C, Z, S ir P/V požymius, iš kurių programuotojas pats išveda „daugiau“ ar „mažiau“ (be ženklo -- iš C, su ženklu -- iš S ir P/V), o TMS9900 tiesiogiai saugo palyginimo rezultatą trimis bitais (L$>$, A$>$, EQ). Todėl TMS9900 turi atskirus sąlyginius šuolius skaičiams su ženklu (\texttt{JGT}, \texttt{JLT}) ir be ženklo (\texttt{JH}, \texttt{JL}), o Z80 to neturi. Z80 turi dešimtainės aritmetikos požymius (H, N), kurių TMS9900 neturi.
 

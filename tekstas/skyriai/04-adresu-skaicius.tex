@@ -13,9 +13,7 @@ adresai numanomi registruose HL ir DE). Yra ir beadresių komandų, pvz., \textt
 \citep{zilog2005z80}.
 
 \paragraph{TMS9900.} Pagrindinės komandos yra dviejų adresų: kiekvienas operandas koduojamas 2 bitų
-adresavimo režimo ir 4 bitų registro lauku \citep{wiki_tms9900}, todėl abu operandai gali būti
-atminties ląstelės (pvz., \texttt{MOV @A,@B}). Rezultatas įrašomas į antrąjį operandą (\texttt{A src,dst} reiškia
-dst ← dst + src). Yra vieno adreso komandų (\texttt{CLR}, \texttt{INC}, \texttt{NEG}, \texttt{B}) ir beadresių komandų (\texttt{RTWP}, \texttt{IDLE}) \citep{ti1976tms9900}.
+adresavimo režimo ir 4 bitų registro lauku \citep{wiki_tms9900}, todėl abu operandai gali būti atminties ląstelės (pvz., \texttt{MOV @A,@B}). Rezultatas įrašomas į antrąjį operandą (\texttt{A src,dst} reiškia $dst \leftarrow dst + src$). Yra vieno adreso komandų (\texttt{CLR}, \texttt{INC}, \texttt{NEG}, \texttt{B}) ir beadresių komandų (\texttt{RTWP}, \texttt{IDLE}) \citep{ti1976tms9900}.
 
 \paragraph{Išvada.} Z80 iš esmės yra vieno adreso (akumuliatorinė) mašina su dviejų adresų persiuntimo
 komandomis, o TMS9900 yra tikra dviejų adresų mašina, kurioje abu adresai gali rodyti į

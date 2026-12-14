@@ -5,5 +5,18 @@
 % Užduoties klausimai:
 % Beadresės, vieno, dviejų, trijų ar keturių adresų mašinos?
 
-% TODO: parašyti tekstą.
+\paragraph{Z80.} Dauguma aritmetinių ir loginių komandų yra vieno adreso: komandoje nurodomas
+tik vienas operandas, o kitas yra numanomas akumuliatorius A (pvz., \texttt{ADD A,B}, \texttt{SUB (HL)}).
+Persiuntimo komandos \texttt{LD dst,src} ir 16 bitų aritmetika (\texttt{ADD HL,DE}) yra dviejų adresų, tačiau
+abu operandai negali būti atminties ląstelės (išskyrus blokines komandas, pvz., \texttt{LDIR}, kur
+adresai numanomi registruose HL ir DE). Yra ir beadresių komandų, pvz., \texttt{NOP}, \texttt{HALT}, \texttt{DAA}, \texttt{EXX}
+\citep{zilog2005z80}.
 
+\paragraph{TMS9900.} Pagrindinės komandos yra dviejų adresų: kiekvienas operandas koduojamas 2 bitų
+adresavimo režimo ir 4 bitų registro lauku \citep{wiki_tms9900}, todėl abu operandai gali būti
+atminties ląstelės (pvz., \texttt{MOV @A,@B}). Rezultatas įrašomas į antrąjį operandą (\texttt{A src,dst} reiškia
+dst ← dst + src). Yra vieno adreso komandų (\texttt{CLR}, \texttt{INC}, \texttt{NEG}, \texttt{B}) ir beadresių komandų (\texttt{RTWP}, \texttt{IDLE}) \citep{ti1976tms9900}.
+
+\paragraph{Išvada.} Z80 iš esmės yra vieno adreso (akumuliatorinė) mašina su dviejų adresų persiuntimo
+komandomis, o TMS9900 yra tikra dviejų adresų mašina, kurioje abu adresai gali rodyti į
+atmintį.

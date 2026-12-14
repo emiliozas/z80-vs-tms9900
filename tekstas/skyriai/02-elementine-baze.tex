@@ -5,5 +5,45 @@
 % Užduoties klausimai:
 % Kokia buvo elementinė bazė? Kokios fizinės savybės (svoris, dydis, energijos suvartojimas)?
 
-% TODO: parašyti tekstą.
+Abu procesoriai yra vieno lusto (monolitiniai) mikroprocesoriai, pagaminti NMOS
+technologija. Pagal integracijos mastą (keli tūkstančiai tranzistorių) jie priskiriami didelio
+integracijos masto (LSI) grandynams.
 
+\paragraph{Z80.} Procesorius gamintas 4~$\mu$m technologija ir turi apie 8\,500 tranzistorių. Jis buvo tiekiamas 40 kontaktų DIP korpuse, vėliau ir 44 kontaktų PLCC bei QFP korpusuose \citep{wiki_z80}.
+Svarbus Z80 privalumas, palyginti su Intel 8080, buvo vienas +5 V maitinimo šaltinis ir vienfazis
+taktinis signalas, kai 8080 reikėjo $-5$, +5 ir +12 V įtampų \citep{wiki_z80}. NMOS versijos
+srovė siekia apie 150 mA \citep{radiomuseum_z80}, t. y. naudojama apie 0,75 W galia. Vėlesnės
+CMOS versijos galėjo pereiti į mažos galios budėjimo režimą, išsaugodamos vidinę būseną
+\citep{wiki_z80}.
+
+\paragraph{TMS9900.} Procesorius pagamintas N kanalo silicio užtūros MOS technologija ir tiekiamas
+neįprastai dideliame 64 kontaktų, 0,9 colio pločio DIP korpuse \citep{wiki_tms9900}. Jam reikia
+trijų maitinimo įtampų: +5, $-5$ ir +12 V. Taktinis signalas yra keturfazis, paprastai gaunamas
+iš 48 MHz kvarcinio rezonatoriaus per išorinį TIM9904 taktinį generatorių \citep{wiki_tms9900}.
+Gamintojo duomenimis, didžiausia leistina nuolatinė galia yra 1,2 W, o didžiausios srovės yra
+$I_{CC}=125$~mA, $I_{DD}=30$~mA ir $I_{BB}=1$~mA \citep{ti1976tms9900}. Jame yra apie apie 8\,000 transistorių \citep{wiki_transistor}.
+
+\paragraph{Palyginimas.} Kontaktų žingsnis DIP korpuse yra 2,54 mm, todėl 40 kontaktų Z80 korpusas
+yra apie 5 cm ilgio, o 64 kontaktų TMS9900 korpusas apie 8 cm ilgio (apskaičiuota pagal kontaktų
+skaičių). Pats lustas sveria vos kelis gramus; sistemos svorį ir dydį lemia ne procesorius, o
+atmintis, maitinimo šaltinis ir periferija.
+
+\begin{table}[H]
+\centering
+\caption{Elementinės bazės ir fizinių savybių palyginimas}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+ & \textbf{Z80} & \textbf{TMS9900} \\
+\midrule
+Technologija & NMOS, 4~$\mu$m, LSI & NMOS (N kanalo, silicio užtūra), LSI \\
+Tranzistoriai & apie 8\,500 & apie 8\,000 \\
+Korpusas & DIP-40 & DIP-64 \\
+Maitinimas & +5 V & +5, $-5$, +12 V \\
+Taktas & vienfazis & keturfazis, išorinis generatorius \\
+Galia & apie 0,75 W (150 mA) & iki 1,2 W \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Paprastesnis maitinimas ir mažesnis korpusas buvo didelis Z80 pranašumas: sistemai reikėjo
+mažiau papildomų lustų ir paprastesnio spausdintinio plokštės projekto.

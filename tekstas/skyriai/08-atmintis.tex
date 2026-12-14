@@ -5,5 +5,33 @@
 % Užduoties klausimai:
 % Ištisinė erdvė, segmentai, puslapiai, bankai? Adreso plotis? Maksimali ir tipinė atminties apimtis?
 
-% TODO: parašyti tekstą.
+\paragraph{Z80.} Adresų magistralė yra 16 bitų, todėl tiesiogiai adresuojama 64~KB ištisinė baitų adresų erdvė be segmentų ir puslapių \citep{wiki_z80}. Atskirai yra 256 prievadų įvedimo ir išvedimo erdvė (\ref{sec:12-io} skyrius). Atmintyje fiksuotos tik kelios vietos: paleidimas pradedamas nuo adreso 0000H, \texttt{RST} ir 1 režimo pertraukimų vektoriai yra pirmuosiuose 64 baituose, NMI apdorojimas prasideda adresu 0066H \citep{zilog2005z80}. Steko vieta ir dydis nustatomi registru SP. Procesorius turi integruotą dinaminės atminties regeneravimo skaitiklį R, todėl DRAM galima jungti be papildomo regeneravimo valdiklio \citep{zilog2005z80}.
+
+Daugiau nei 64~KB galima naudoti tik su išoriniu bankų perjungimu (pvz., ZX Spectrum 128 turėjo 128~KB RAM \citep{wiki_zx}). Tipinės sistemos turėjo nuo 16 iki 64~KB: ZX Spectrum -- 16 arba 48~KB \citep{wiki_zx}, CP/M kompiuteriai dažniausiai pilnus 64~KB.
+
+\paragraph{TMS9900.} Adresų erdvė taip pat yra 64~KB (65\,536 baitai arba 32\,768 žodžiai). Išoriškai naudojama 15 bitų žodžio adreso magistralė ir 16 bitų duomenų magistralė, kurios nėra multipleksuotos \citep{wiki_tms9900}. Adresai baitiniai, tačiau atmintis visada skaitoma 16 bitų žodžiais; žodžiai turi būti lyginiais adresais, baitų tvarka didžiųjų galų (angl.\ big-endian) \citep{wiki_tms9900}. Rašant vieną baitą, procesorius automatiškai perskaito visą žodį, pakeičia reikiamą baitą ir įrašo žodį atgal.
+
+Atminties išdėstymas TMS9900 griežčiau apibrėžtas: adresai 0000H--003FH skirti 16 pertraukimų vektorių (WP ir PC poroms), 0040H--007FH skirti 16 \texttt{XOP} programinių pertraukimų vektorių, o FFFCH--FFFFH skirti \texttt{LOAD} (nemaskuojamo pertraukimo) vektoriui \citep{ti1976tms9900}. Registrų darbo sritys (po 32 baitus) gali būti bet kur RAM.
+
+Segmentavimas (iki 256~KB) ir atminties valdiklis TIM99610 (iki 16~MiB) atsirado tik vėlesnėje TMS99000 šeimoje \citep{wiki_tms9900}. Pačiam TMS9900 didesnė atmintis įmanoma tik išoriniu bankų perjungimu. TI-99/4A kompiuteryje TMS9900 tiesiogiai pasiekė tik 256 baitus greitos RAM, o likusius 16~KB pasiekdavo per vaizdo procesorių; išplėtus atmintį, programoms buvo prieinama 24~KB \citep{wiki_ti994a}.
+
+\begin{table}[H]
+\centering
+\caption{Atminties palyginimas}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+ & \textbf{Z80} & \textbf{TMS9900} \\
+\midrule
+Adreso plotis & 16 bitų (baitais) & 15 bitų magistralė (žodžiais), 16 bitų baitinis adresas \\
+Maksimali atmintis & 64~KB & 64~KB \\
+Erdvės tipas & ištisinė + atskira I/O erdvė & ištisinė, I/O per CRU ar atmintį \\
+Prieiga & baitais & tik 16 bitų žodžiais \\
+Baitų tvarka & mažųjų galų (little-endian) & didžiųjų galų (big-endian) \\
+Fiksuotos sritys & 0000H, RST vektoriai, 0066H & 0000H--007FH, FFFCH--FFFFH \\
+Tipinė atmintis & 16--64~KB & 256~B + 16~KB (TI-99/4A) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Įdomu, kad 16 bitų TMS9900 galėjo adresuoti ne daugiau atminties nei 8 bitų Z80; IEEE Spectrum šį apribojimą nurodo kaip vieną TMS9900 nesėkmės priežasčių \citep{ieee_tms9900}.
 

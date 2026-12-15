@@ -5,5 +5,132 @@
 % Užduoties klausimai:
 % Kiek komandų? Komandų klasės ir formatai? 8--16 pavyzdžių. Kurios komandos panašios, kurios skiriasi?
 
-% TODO: parašyti tekstą.
+\subsection{Komandų skaičius ir klasės}
+
+\paragraph{Z80} turi 158 komandų tipus. Jie užkoduoti 252 iš 256 vieno baito operacijų kodų, o kodai CB, DD, ED ir FD naudojami kaip prefiksai išplėstinėms komandoms. Apie 78 komandų tipai sutampa su Intel 8080 \citep{wiki_z80}. Gamintojas komandas skirsto į aštuonias grupes \citep{zilog2005z80}:
+\begin{enumerate}
+  \item įkėlimo ir sukeitimo (\texttt{LD}, \texttt{EX}, \texttt{EXX}, \texttt{PUSH}, \texttt{POP});
+  \item blokinio persiuntimo ir paieškos (\texttt{LDI}, \texttt{LDIR}, \texttt{CPI}, \texttt{CPIR});
+  \item aritmetinės ir loginės (\texttt{ADD}, \texttt{ADC}, \texttt{SUB}, \texttt{SBC}, \texttt{AND}, \texttt{OR}, \texttt{XOR}, \texttt{CP}, \texttt{INC}, \texttt{DEC}, \texttt{DAA}, \texttt{NEG});
+  \item pasukimo ir postūmio (\texttt{RLC}, \texttt{RR}, \texttt{SLA}, \texttt{SRA}, \texttt{SRL}, \texttt{RLD}, \texttt{RRD});
+  \item bitų nustatymo, išvalymo ir tikrinimo (\texttt{SET}, \texttt{RES}, \texttt{BIT});
+  \item šuolių, kreipinių ir grįžimų (\texttt{JP}, \texttt{JR}, \texttt{DJNZ}, \texttt{CALL}, \texttt{RET}, \texttt{RETI}, \texttt{RST});
+  \item įvedimo ir išvedimo (\texttt{IN}, \texttt{OUT}, \texttt{INIR}, \texttt{OTIR});
+  \item procesoriaus valdymo (\texttt{NOP}, \texttt{HALT}, \texttt{DI}, \texttt{EI}, \texttt{IM}).
+\end{enumerate}
+
+\paragraph{TMS9900} turi 69 komandas \citep{wiki_tms9900}. Gamintojo žinyne jos grupuojamos taip \citep{ti1976tms9900}:
+\begin{enumerate}
+  \item dviejų operandų su bendru šaltiniu ir tikslu (\texttt{A}, \texttt{AB}, \texttt{S}, \texttt{SB}, \texttt{C}, \texttt{CB}, \texttt{MOV}, \texttt{MOVB}, \texttt{SOC}, \texttt{SZC});
+  \item dviejų operandų, kai tikslas yra darbo srities registras (\texttt{COC}, \texttt{CZC}, \texttt{XOR}, \texttt{MPY}, \texttt{DIV}, \texttt{XOP});
+  \item vieno operando (\texttt{CLR}, \texttt{SETO}, \texttt{INV}, \texttt{NEG}, \texttt{ABS}, \texttt{INC}, \texttt{DEC}, \texttt{SWPB}, \texttt{B}, \texttt{BL}, \texttt{BLWP}, \texttt{X});
+  \item betarpiško operando su registru (\texttt{LI}, \texttt{AI}, \texttt{ANDI}, \texttt{ORI}, \texttt{CI});
+  \item vidinių registrų įkėlimo ir išsaugojimo (\texttt{LWPI}, \texttt{LIMI}, \texttt{STWP}, \texttt{STST});
+  \item šuolių (\texttt{JMP} ir 12 sąlyginių šuolių);
+  \item postūmių (\texttt{SLA}, \texttt{SRA}, \texttt{SRL}, \texttt{SRC});
+  \item CRU įvedimo ir išvedimo (\texttt{SBO}, \texttt{SBZ}, \texttt{TB}, \texttt{LDCR}, \texttt{STCR});
+  \item grįžimo ir išorinio valdymo (\texttt{RTWP}, \texttt{IDLE}, \texttt{RSET}, \texttt{CKON}, \texttt{CKOF}, \texttt{LREX}).
+\end{enumerate}
+
+\subsection{Komandų formatai}
+
+\paragraph{Z80} komandos yra kintamo ilgio, nuo 1 iki 4 baitų: neprivalomas prefiksas (CB, DD, ED, FD), operacijos kodas, neprivalomas poslinkis $d$ indeksiniam adresavimui ir neprivalomas betarpiškas 8 arba 16 bitų operandas ar adresas \citep{zilog2005z80}. Registrai dažnai užkoduoti tiesiog operacijos kodo bituose (pvz., 3 bitų laukas registrui A, B, \dots).
+
+\paragraph{TMS9900} komandos yra 1, 2 arba 3 žodžių ilgio ir visada išlygintos pagal žodį \citep{wiki_tms9900}. Pirmas žodis yra operacijos kodas su operandų laukais; dviejų operandų komandose kiekvienas operandas užima 2 bitų adresavimo režimo ir 4 bitų registro lauką \citep{wiki_tms9900}. Kiekvienam simboliniu ar indeksiniu būdu adresuotam operandui ir betarpiškai reikšmei pridedamas papildomas žodis. Šuolio komandos turi 8 bitų poslinkį žodžiais nuo $-128$ iki $+127$ \citep{wiki_tms9900}.
+
+\subsection{Komandų pavyzdžiai}
+
+\begin{table}[H]
+\centering
+\caption{Z80 komandų pavyzdžiai}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Komanda} & \textbf{Veiksmas} \\
+\midrule
+\texttt{LD A,(HL)} & $A \leftarrow M[HL]$ \\
+\texttt{LD (IX+5),B} & $M[IX+5] \leftarrow B$ \\
+\texttt{ADD A,B} & $A \leftarrow A + B$ \\
+\texttt{SUB 10H} & $A \leftarrow A - 10_{16}$ \\
+\texttt{ADD HL,DE} & $HL \leftarrow HL + DE$ (16 bitų) \\
+\texttt{CP C} & palyginti A su C (atimtis be rezultato) \\
+\texttt{JP NZ,nn} & šuolis adresu $nn$, jei $Z=0$ \\
+\texttt{JR Z,e} & santykinis šuolis, jei $Z=1$ \\
+\texttt{DJNZ e} & $B \leftarrow B-1$; šuolis, jei $B \ne 0$ \\
+\texttt{CALL nn} / \texttt{RET} & paprogramės kreipinys per steką / grįžimas \\
+\texttt{PUSH BC} & $SP \leftarrow SP-2$; $M[SP] \leftarrow BC$ \\
+\texttt{EXX} & sukeisti BC, DE, HL su alternatyviais \\
+\texttt{LDIR} & kopijuoti BC baitų iš (HL) į (DE) \\
+\texttt{BIT 3,(HL)} & $Z \leftarrow \neg M[HL]_3$ \\
+\texttt{OUT (n),A} & išvesti A į prievadą $n$ \\
+\texttt{DAA} & dešimtainė akumuliatoriaus korekcija \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{TMS9900 komandų pavyzdžiai (\texttt{>} žymi šešioliktainį skaičių)}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Komanda} & \textbf{Veiksmas} \\
+\midrule
+\texttt{MOV R1,R2} & $R2 \leftarrow R1$ \\
+\texttt{MOVB *R1+,R2} & vyresnysis R2 baitas $\leftarrow M[R1]$; $R1 \leftarrow R1+1$ \\
+\texttt{LI R0,>1234} & $R0 \leftarrow 1234_{16}$ \\
+\texttt{A @X,R3} & $R3 \leftarrow R3 + M[X]$ \\
+\texttt{AI R1,10} & $R1 \leftarrow R1 + 10$ \\
+\texttt{S R2,R3} & $R3 \leftarrow R3 - R2$ \\
+\texttt{MPY R4,R5} & $R5{:}R6 \leftarrow R5 \cdot R4$ (be ženklo, 32 bitų rezultatas) \\
+\texttt{DIV R4,R5} & $R5 \leftarrow (R5{:}R6) \div R4$, $R6 \leftarrow$ liekana \\
+\texttt{C R1,R2} & palyginti R1 ir R2, nustatyti L$>$, A$>$, EQ \\
+\texttt{JGT e} & šuolis, jei A$>$ (su ženklu) \\
+\texttt{BL @SUB} & $R11 \leftarrow PC$; $PC \leftarrow SUB$ \\
+\texttt{B *R11} & grįžimas iš \texttt{BL} paprogramės \\
+\texttt{BLWP @VEC} & naujas WP ir PC iš VEC; seni WP, PC, ST į R13--R15 \\
+\texttt{RTWP} & atkurti WP, PC, ST iš R13--R15 \\
+\texttt{SBO 3} & nustatyti CRU bitą $R12/2+3$ į 1 \\
+\texttt{X R1} & įvykdyti komandą, esančią R1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Panašumai ir skirtumai}
+
+\paragraph{Panašu.} Abu procesoriai turi duomenų persiuntimo, sudėties ir atimties, palyginimo, loginių operacijų, postūmių, sąlyginių ir besąlyginių šuolių bei paprogramių kreipinio ir grįžimo komandas. Abiejose architektūrose sąlyginiai šuoliai remiasi požymių bitais, ir abi turi trumpus santykinius šuolius ($-128\dots+127$).
+
+\paragraph{Skiriasi.}
+\begin{itemize}
+  \item TMS9900 turi aparatinę daugybą ir dalybą (\texttt{MPY}, \texttt{DIV}) \citep{ti1976tms9900}, o Z80 daugybos komandos neturi -- ji programuojama postūmiais ir sudėtimis \citep{wiki_z80}.
+  \item Z80 turi aparatinį steką (\texttt{PUSH}, \texttt{POP}, \texttt{CALL}, \texttt{RET}); TMS9900 steko neturi, grįžimo adresas saugomas R11 (\texttt{BL}) arba nauja darbo sritis sukuriama \texttt{BLWP}.
+  \item Z80 turi blokines komandas (\texttt{LDIR}, \texttt{CPIR}, \texttt{INIR}, \texttt{OTIR}) ir atskirų bitų komandas (\texttt{BIT}, \texttt{SET}, \texttt{RES}); TMS9900 bitų operacijas atlieka per CRU arba kaukėmis (\texttt{SOC}, \texttt{SZC}, \texttt{COC}, \texttt{CZC}).
+  \item Z80 turi dešimtainę korekciją \texttt{DAA}, TMS9900 jos neturi.
+  \item TMS9900 turi neįprastą komandą \texttt{X}, vykdančią kitą komandą iš operando \citep{ti1976tms9900}, ir programinius pertraukimus \texttt{XOP}.
+  \item TMS9900 komandos yra ortogonalesnės: dauguma leidžia bet kurį adresavimo būdą abiem operandams \citep{wiki_tms9900}, o Z80 adresavimo galimybės priklauso nuo konkrečios komandos.
+\end{itemize}
+
+\subsection{Algoritmo pavyzdys: atminties bloko kopijavimas}
+
+Skirtumus gerai iliustruoja paprastas atminties bloko kopijavimo algoritmas (C kalbos \texttt{memcpy}). Vikipedijos straipsnyje apie Z80 pateikiamas ciklinis šio algoritmo variantas, kuriam reikia apie 46 taktų vienam baitui, ir blokinės komandos \texttt{LDIR} variantas, kuriam reikia apie 21 takto vienam baitui \citep{wiki_z80}:
+
+\begin{lstlisting}
+; Z80: HL = šaltinis, DE = tikslas, BC = baitų skaičius
+        LD   HL,SRC
+        LD   DE,DST
+        LD   BC,COUNT
+        LDIR            ; kartoti: (DE) <- (HL), HL++, DE++, BC--
+\end{lstlisting}
+
+TMS9900 blokinio kopijavimo komandos neturi, tačiau autoinkrementinis adresavimas abiem operandams leidžia ciklą parašyti trimis komandomis, kopijuojančiomis po 16 bitų žodį:
+
+\begin{lstlisting}
+* TMS9900: R1 = šaltinis, R2 = tikslas, R3 = žodžių skaičius
+       LI   R1,SRC
+       LI   R2,DST
+       LI   R3,COUNT
+COPY   MOV  *R1+,*R2+     M[R2] <- M[R1], R1 += 2, R2 += 2
+       DEC  R3
+       JNE  COPY
+\end{lstlisting}
+
+Z80 kodas trumpesnis dėl specializuotos komandos, o TMS9900 kodas parodo jo ortogonalumą: ta pati \texttt{MOV} komanda su kitais adresavimo būdais gali kopijuoti tarp registrų, atminties ar įvedimo ir išvedimo įrenginių atmintyje.
 

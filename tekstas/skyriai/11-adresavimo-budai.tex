@@ -5,5 +5,39 @@
 % Užduoties klausimai:
 % Kokie adresavimo būdai? Kurie panašūs, kurie skiriasi?
 
-% TODO: parašyti tekstą.
+\paragraph{Z80} gamintojas išskiria dešimt adresavimo būdų \citep{zilog2005z80}:
+\begin{enumerate}
+  \item betarpiškas (\texttt{LD A,5});
+  \item išplėstinis betarpiškas, 16 bitų (\texttt{LD HL,1234H});
+  \item modifikuotas nulinio puslapio (\texttt{RST 38H} -- kreipinys į vieną iš aštuonių fiksuotų adresų);
+  \item santykinis (\texttt{JR e}, \texttt{DJNZ e});
+  \item išplėstinis, t.\,y. tiesioginis 16 bitų adresas (\texttt{LD A,(1234H)});
+  \item indeksinis (\texttt{LD A,(IX+d)});
+  \item registrinis (\texttt{LD A,B});
+  \item numanomas (\texttt{CPL} -- operandas visada A);
+  \item netiesioginis per registrą (\texttt{LD A,(HL)}, \texttt{(BC)}, \texttt{(DE)});
+  \item bitų (\texttt{SET 3,(HL)}).
+\end{enumerate}
+Komandos gali derinti kelis būdus, pvz., \texttt{LD (IX+d),n} naudoja betarpišką šaltinį ir indeksinį tikslą \citep{zilog2005z80}.
+
+\paragraph{TMS9900} kiekvienam bendro operando laukui naudoja 2 bitų režimo kodą, todėl yra keturi pagrindiniai operandų adresavimo būdai ir keli specialūs \citep{wiki_tms9900,ti1976tms9900}:
+\begin{enumerate}
+  \item registrinis (\texttt{R1}) -- operandas darbo srities registre;
+  \item netiesioginis per registrą (\texttt{*R1});
+  \item netiesioginis su autoinkrementu (\texttt{*R1+}) -- po prieigos registras padidinamas 1 (baitams) arba 2 (žodžiams);
+  \item simbolinis, t.\,y. tiesioginis (\texttt{@ADR}) ir indeksinis (\texttt{@ADR(R1)}) -- abu užkoduoti tuo pačiu režimu, R0 reiškia indekso nebuvimą;
+  \item betarpiškas (\texttt{LI R1,5}, \texttt{AI R1,5});
+  \item santykinis PC atžvilgiu (šuoliai);
+  \item CRU bitų adresavimas, santykinis R12 atžvilgiu (\texttt{SBO}, \texttt{TB}).
+\end{enumerate}
+
+\paragraph{Panašumai ir skirtumai.} Abiejose architektūrose yra betarpiškas, tiesioginis, registrinis, netiesioginis per registrą, indeksinis ir santykinis adresavimas. Skirtumai:
+\begin{itemize}
+  \item TMS9900 turi autoinkrementinį adresavimą, Z80 jo neturi (išskyrus numanomą adresų didinimą blokinėse komandose);
+  \item TMS9900 bet kurį registrą R1--R15 gali naudoti kaip indeksą ir rodyklę, o Z80 tik HL, BC, DE (netiesioginis) ir IX, IY (indeksinis);
+  \item Z80 indeksinio adresavimo poslinkis yra 8 bitų, TMS9900 -- pilnas 16 bitų adresas;
+  \item Z80 turi modifikuoto nulinio puslapio ir bitų adresavimą, TMS9900 vietoje to turi CRU bitų adresavimą;
+  \item TMS9900 adresavimo būdai ortogonalūs (taikomi abiem operandams), o Z80 leidžiami būdai priklauso nuo komandos.
+\end{itemize}
+
 

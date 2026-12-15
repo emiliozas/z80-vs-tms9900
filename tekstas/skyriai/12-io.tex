@@ -5,5 +5,10 @@
 % Užduoties klausimai:
 % Kokios I/O galimybės?
 
-% TODO: parašyti tekstą.
+\paragraph{Z80} turi atskirą įvedimo ir išvedimo adresų erdvę su 256 prievadų. Jai skirtos komandos \texttt{IN} ir \texttt{OUT}, kurios prievado numerį gauna betarpiškai arba iš registro C, o blokinės komandos \texttt{INIR}, \texttt{OTIR} perduoda visą buferį \citep{wiki_z80, zilog2005z80}. Visos įvedimo ir išvedimo komandos išveda pilną 16 bitų adresą \citep{wiki_z80}, todėl kai kurios sistemos (pvz., ZX Spectrum) naudojo ir vyresniuosius adreso bitus. Periferiją galima jungti ir atmintyje (angl.\ memory-mapped). Z80 šeimoje buvo specializuoti periferiniai lustai: lygiagretus prievadas PIO, nuoseklusis SIO, laikmatis CTC ir tiesioginės atminties prieigos (DMA) valdiklis \citep{zilog1994family}. Tiesioginė atminties prieiga palaikoma signalais \texttt{BUSREQ}/\texttt{BUSACK}.
+
+\paragraph{TMS9900} turi neįprastą nuosekliąją įvedimo ir išvedimo sąsają CRU (angl.\ Communications Register Unit). Tai 16 bitų postūmio registro sąsaja su 4\,096 adresuojamais bitais; vienu kartu galima perduoti nuo 1 iki 16 bitų \citep{wiki_tms9900}. Komandos \texttt{SBO} ir \texttt{SBZ} nustato arba išvalo vieną išvesties bitą, \texttt{TB} patikrina įvesties bitą ir rezultatą įrašo į EQ požymį, o \texttt{LDCR} ir \texttt{STCR} perduoda 1--16 bitų laukus tarp atminties ir CRU \citep{ti1976tms9900}. Bitų adresai skaičiuojami nuo R12 esančio bazinio adreso. Lygiagrečiai periferijai naudojama atmintyje išdėstyta įvedimo ir išvedimo erdvė, o DMA palaikoma, adresų magistralę perjungiant į trečiąją būseną \citep{wiki_tms9900}.
+
+\paragraph{Palyginimas.} Abu procesoriai palaiko periferiją atmintyje ir DMA. Z80 turi atskirą baitinę prievadų erdvę, patogią prijungti standartinius 8 bitų lustus. TMS9900 CRU taupė kontaktus ir buvo patogi valdymo sistemoms, kuriose reikia valdyti daug pavienių signalų, tačiau buvo lėta didesniems duomenų kiekiams.
+
 

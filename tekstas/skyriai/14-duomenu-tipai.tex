@@ -5,5 +5,25 @@
 % Užduoties klausimai:
 % Fiksuotas ar slankusis kablelis? Ženklas-dydis, atvirkštinis ar papildomas kodas? Egzotiški tipai (BCD ir kt.)?
 
-% TODO: parašyti tekstą.
+\paragraph{Z80} aparatiškai palaiko 8 bitų ir 16 bitų sveikuosius skaičius. Neigiami skaičiai koduojami papildomu kodu (dvejeto papildiniu): tai rodo komanda \texttt{NEG} ($A \leftarrow 0 - A$) ir perpildymo požymis P/V ženkliniams skaičiams \citep{wiki_z80, zilog2005z80}. Tie patys sudėties ir atimties veiksmai tinka skaičiams su ženklu ir be ženklo. Iš „egzotiškų“ tipų Z80 palaiko supakuotus dvejetainiu-dešimtainiu kodu (BCD) užrašytus skaičius: komanda \texttt{DAA}, naudodama H ir N požymius, pataiso rezultatą po sudėties ar atimties, o \texttt{RLD} ir \texttt{RRD} pasuka dešimtainius skaitmenis atmintyje ir palengvina ilgų BCD eilučių apdorojimą \citep{wiki_z80}. Taip pat yra atskirų bitų tipas (\texttt{BIT}, \texttt{SET}, \texttt{RES}).
+
+\paragraph{TMS9900} palaiko 8 bitų baitus ir 16 bitų žodžius, o daugyba ir dalyba dirba su 32 bitų skaičiais: \texttt{MPY} sudaugina du 16 bitų skaičius be ženklo ir gauna 32 bitų sandaugą, \texttt{DIV} padalija 32 bitų skaičių be ženklo iš 16 bitų \citep{ti1976tms9900}. Neigiami skaičiai koduojami papildomu kodu (komandos \texttt{NEG}, \texttt{ABS}, ženklinis palyginimo požymis A$>$). Dešimtainės aritmetikos TMS9900 neturi. Baitų operacijos (\texttt{MOVB}, \texttt{AB}, \texttt{CB} ir kt.) registre naudoja vyresnįjį baitą, o lyginumo požymis OP nustatomas tik baitams \citep{ti1976tms9900}.
+
+\paragraph{Slankusis ir fiksuotas kablelis.} Nė vienas procesorius neturi slankiojo kablelio aritmetikos aparatūroje ir neturi specialių fiksuoto kablelio komandų. Slankiojo kablelio skaičiavimai buvo atliekami programiškai (pvz., BASIC interpretatoriuose), o fiksuoto kablelio skaičiai -- įprastomis sveikųjų skaičių komandomis. TMS9900 aparatinė daugyba ir dalyba gerokai pagreitina tokias programines bibliotekas.
+
+\begin{table}[H]
+\centering
+\caption{Duomenų tipų palyginimas}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+ & \textbf{Z80} & \textbf{TMS9900} \\
+\midrule
+Sveikieji & 8, 16 bitų & 8, 16 bitų; 32 bitų MPY/DIV rezultatai \\
+Neigiamų skaičių kodas & papildomas & papildomas \\
+BCD & taip (\texttt{DAA}, \texttt{RLD}, \texttt{RRD}) & ne \\
+Bitai & \texttt{BIT}, \texttt{SET}, \texttt{RES} & per CRU ir kaukes \\
+Slankusis kablelis & ne & ne \\
+\bottomrule
+\end{tabularx}
+\end{table}
 

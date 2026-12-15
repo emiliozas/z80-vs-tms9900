@@ -5,5 +5,24 @@
 % Užduoties klausimai:
 % Ar palaikomi pertraukimai? Kuo mechanizmai panašūs ir kuo skiriasi?
 
-% TODO: parašyti tekstą.
+Abu procesoriai palaiko aparatinius maskuojamus ir nemaskuojamus pertraukimus.
+
+\paragraph{Z80} turi vieną maskuojamą pertraukimo įėjimą \texttt{INT} su trimis režimais ir nemaskuojamą įėjimą \texttt{NMI} \citep{wiki_z80,zilog2005z80}:
+\begin{itemize}
+  \item \textbf{0 režimas} -- suderinamas su 8080: pertraukiantis įrenginys pateikia duomenų magistralėje komandą (dažniausiai \texttt{RST});
+  \item \textbf{1 režimas} -- visada kreipiamasi adresu 0038H;
+  \item \textbf{2 režimas} -- vektorinis: registras I pateikia vyresnįjį lentelės adreso baitą, įrenginys -- jaunesnįjį, ir procesorius šoka adresu iš lentelės, todėl galima iki 128 vektorių;
+  \item \textbf{NMI} -- visada priimamas, kreipiamasi adresu 0066H.
+\end{itemize}
+Maskuojami pertraukimai įjungiami ir išjungiami komandomis \texttt{EI} ir \texttt{DI}. Prioritetą tarp Z80 šeimos periferinių lustų nustato grandininis (angl.\ daisy chain) jungimas, o komanda \texttt{RETI} praneša įrenginiui apie pertraukimo pabaigą. Grįžimo adresas išsaugomas steke; registrų išsaugojimui galima greitai perjungti alternatyvų registrų rinkinį (\texttt{EXX}).
+
+\paragraph{TMS9900} turi 16 pertraukimų lygių (0 -- aukščiausias, skirtas RESET). Kiekvienas lygis turi vektorių -- WP ir PC porą -- adresais 0000H--003CH. Pertraukimo lygis įvedamas 4 bitų kodu ir aptarnaujamas tik tada, kai jo prioritetas aukštesnis už ST esančią kaukę \citep{ti1976tms9900,wiki_tms9900}. Pertraukimo metu procesorius įkelia naują WP ir PC, o senas WP, PC ir ST reikšmes įrašo į naujos darbo srities registrus R13--R15. Taip iš karto gaunamas naujas registrų rinkinys, ir nieko nereikia išsaugoti steke. Grįžtama komanda \texttt{RTWP}. Nemaskuojamas pertraukimas yra \texttt{LOAD} įėjimas su vektoriumi FFFCH, o 16 programinių pertraukimų \texttt{XOP} turi vektorius 0040H--007CH \citep{ti1976tms9900}.
+
+\paragraph{Panašumai ir skirtumai.}
+\begin{itemize}
+  \item Abu turi vektorinius maskuojamus pertraukimus ir nemaskuojamą pertraukimą.
+  \item TMS9900 prioritetai aparatiniai (16 lygių su kauke), Z80 -- vienas lygis, o prioritetai nustatomi išoriškai (daisy chain).
+  \item TMS9900 konteksto perjungimas aparatinis ir labai greitas (pakeičiamas WP); Z80 grįžimo adresą saugo steke, o registrus -- steke arba alternatyviame rinkinyje.
+  \item TMS9900 turi programinius pertraukimus \texttt{XOP} su atskirais vektoriais; Z80 panašiai gali naudoti \texttt{RST} komandas.
+\end{itemize}
 
